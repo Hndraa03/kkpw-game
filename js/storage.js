@@ -2,18 +2,20 @@ const STORAGE_KEY = "quizChaosData";
 
 function readData() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {
-      unlockedQuestionIds: [],
-      soloLeaderboard: [],
-      duelLeaderboard: [],
-      gameHistory: []
-    };
+    return (
+      JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {
+        unlockedQuestionIds: [],
+        soloLeaderboard: [],
+        duelLeaderboard: [],
+        gameHistory: [],
+      }
+    );
   } catch {
     return {
       unlockedQuestionIds: [],
       soloLeaderboard: [],
       duelLeaderboard: [],
-      gameHistory: []
+      gameHistory: [],
     };
   }
 }
@@ -44,7 +46,11 @@ export const storage = {
     data.soloLeaderboard.push({ ...result, date: new Date().toISOString() });
     data.soloLeaderboard.sort((a, b) => b.score - a.score);
     data.soloLeaderboard = data.soloLeaderboard.slice(0, 20);
-    data.gameHistory.push({ type: "solo", ...result, date: new Date().toISOString() });
+    data.gameHistory.push({
+      type: "solo",
+      ...result,
+      date: new Date().toISOString(),
+    });
     writeData(data);
   },
 
@@ -57,7 +63,11 @@ export const storage = {
       return Math.abs(bDiff) - Math.abs(aDiff);
     });
     data.duelLeaderboard = data.duelLeaderboard.slice(0, 20);
-    data.gameHistory.push({ type: "duel", ...result, date: new Date().toISOString() });
+    data.gameHistory.push({
+      type: "duel",
+      ...result,
+      date: new Date().toISOString(),
+    });
     writeData(data);
   },
 
@@ -71,5 +81,6 @@ export const storage = {
 
   resetAll() {
     localStorage.removeItem(STORAGE_KEY);
-  }
+  },
 };
+// localStorage.clear();

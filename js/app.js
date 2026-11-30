@@ -2,6 +2,7 @@ import { QuizChaosGame, startTurnTimer } from "./game.js";
 import { questions } from "./data/questions.js";
 import { storage } from "./storage.js";
 import { getUser, logout } from "./auth.js";
+import { sound } from "./sound.js";
 
 const game = new QuizChaosGame();
 const main = document.querySelector("#main-content");
@@ -22,6 +23,9 @@ let menuOpen = false;
 
 // Pilihan jawaban masing-masing pemain
 let duelSelections = [0, 0];
+
+// Flag agar sound timer tidak berulang dalam satu ronde
+let timeSoundPlayed = false;
 
 const escapeHtml = (value) =>
   String(value)
@@ -797,80 +801,74 @@ function renderPlay() {
       </p>`;
 
   const effectClass =
-    turn.effect.type === "buff"
-      ? "chaos-effect is-buff"
-      : "chaos-effect is-debuff";
+    turn.effect.type === "buff" ? "is-buff" : "is-debuff";
 
   const effectLabel =
-    turn.effect.type === "buff" ? "⚡ BUFF AKTIF" : "☠️ DEBUFF AKTIF";
+    turn.effect.type === "buff" ? "⚡ BUFF" : "☠️ DEBUFF";
 
   main.innerHTML = `
-    <section class="game-page play-page">
+    <section class="game-page play-page solo-play-page">
 
       <div class="game-top">
-
         <span class="progress-copy">
-          ${turn.mode === "solo" ? `Soal ${current} dari ${total}` : `Ronde ${current} dari ${total}`}
+          Soal ${current} dari ${total}
         </span>
-
         <span class="timer" id="timer" aria-label="Sisa waktu">
           ${remainingSeconds} dtk
         </span>
-
       </div>
 
       <div class="progress-track" aria-label="Progres permainan">
         <span style="width: ${progress}%"></span>
       </div>
 
-      ${scoreBoard(turn)}
+      <article class="duel-player-panel solo-player-panel ${visualDebuffClass(turn.effect)}">
 
-      <div class="${effectClass}" role="status">
-        <strong>
-          ${effectLabel} · ${escapeHtml(turn.effect.name)}
-        </strong>
+        <header class="duel-player-head">
+          <div>
+            <span class="duel-player-label">SOLO SPRINT</span>
+            <h2>${escapeHtml(turn.playerName)}</h2>
+          </div>
+          <strong>${turn.score} poin</strong>
+        </header>
 
-        <span>${escapeHtml(turn.effect.description)}</span>
-      </div>
+        <div class="duel-effect ${effectClass}">
+          <strong>${effectLabel} · ${escapeHtml(turn.effect.name)}</strong>
+          <span>${escapeHtml(turn.effect.description)}</span>
+        </div>
 
-      <article class="question-card ${visualDebuffClass(turn.effect)}">
-
-        <div class="question-meta">
+        <div class="solo-question-meta">
           <span class="tag">${escapeHtml(turn.question.category)}</span>
           <span class="tag">${difficulty}</span>
           <span class="tag tag-points">Maks. ${turn.pointsAvailable} poin</span>
         </div>
 
-        <h1>${renderDebuffedText(turn.question.question, turn.effect.textMode, "question-debuff-text")}</h1>
+        <p class="duel-question">
+          ${renderDebuffedText(turn.question.question, turn.effect.textMode, "question-debuff-text")}
+        </p>
 
-        <div class="options" aria-label="Pilihan jawaban">
-
+        <div class="duel-options" aria-label="Pilihan jawaban">
           ${turn.question.options
             .map(
               (option, index) => `
                 <button
                   type="button"
-                  class="option"
+                  class="option duel-option"
                   data-action="answer"
                   data-index="${index}"
                 >
-
                   <span class="option-letter" aria-hidden="true">
                     ${String.fromCharCode(65 + index)}
                   </span>
-
                   ${renderDebuffedText(option, turn.effect.textMode, "option-debuff-text")}
-
                 </button>
               `,
             )
             .join("")}
-
         </div>
 
-        <div class="hint-area">
+        <div class="solo-hint-area">
           ${hintText}
-
           <button
             class="button button-ghost"
             type="button"
@@ -904,6 +902,11 @@ function startTimer(seconds) {
 
       timerElement.textContent = `${remaining} dtk`;
       timerElement.classList.toggle("is-urgent", remaining <= 5);
+
+      if (remaining <= 5 && !timeSoundPlayed) {
+        timeSoundPlayed = true;
+        sound.play("time");
+      }
     },
 
     () =>
@@ -924,7 +927,13 @@ function submitDuelTimeout() {
 
   stopTimer();
 
-  feedback = game.timeoutDuel();
+  const result = game.timeoutDuel();
+
+  // timeoutDuel() bisa return { alreadyAnswered: true } jika kedua pemain
+  // sudah menjawab sebelum timer habis — tidak ada yang perlu ditampilkan
+  if (!result.roundResults) return;
+
+  feedback = result;
 
   location.hash = "#feedback";
 }
@@ -983,7 +992,7 @@ function renderFeedback() {
   if (feedback.roundResults) {
     const cards = feedback.roundResults
       .map((result, index) => {
-        const isTimeout = result.status === "timeout";
+        const isTimeout = result.status === "timeout" || result.selectedAnswer == null;
         const statusClass = result.isCorrect ? "is-correct" : "is-wrong";
         const statusBadge = isTimeout
           ? "⏱ Waktu Habis"
@@ -1021,7 +1030,7 @@ function renderFeedback() {
               <div class="duel-answer-item">
                 <span class="answer-label">Jawabanmu</span>
                 <p class="answer-value user-answer">
-                  ${isTimeout ? "Tidak menjawab" : escapeHtml(result.selectedAnswer)}
+                  ${isTimeout ? "Tidak menjawab" : escapeHtml(result.selectedAnswer ?? "")}
                 </p>
               </div>
 
@@ -1040,8 +1049,8 @@ function renderFeedback() {
             </div>
 
             <div class="duel-result-footer">
-              <span class="points-earned ${result.pointsEarned > 0 ? "has-points" : ""}">
-                +${result.pointsEarned} poin
+              <span class="points-earned ${(result.pointsEarned ?? 0) > 0 ? "has-points" : ""}">
+                +${result.pointsEarned ?? 0} poin
               </span>
               <span class="total-score">Total Skor: <strong>${result.score}</strong></span>
             </div>
@@ -1404,6 +1413,22 @@ function render() {
 
   renderHeader();
 
+  // --- sound per route ---
+  if (["home", "setup", "leaderboard", "catalog"].includes(currentRoute)) {
+    sound.startBgm("mainBgm");
+  }
+  if (currentRoute === "play") {
+    sound.startGameBgm();
+    timeSoundPlayed = false;
+  }
+  if (currentRoute === "feedback") {
+    // feedback sound dihapus
+  }
+  if (currentRoute === "results") {
+    sound.stopBgm();
+    sound.play("done");
+  }
+
   switch (currentRoute) {
     case "setup":
       renderSetup();
@@ -1442,6 +1467,11 @@ function render() {
 // ===============================
 
 document.addEventListener("click", (event) => {
+  // Bunyi klik untuk semua tombol dan link
+  if (event.target.closest("button, a")) {
+    sound.play("click");
+  }
+
   // Tutup user dropdown jika klik di luar area user-menu
   const userMenu = document.getElementById("user-menu");
   const dropdown = document.getElementById("user-dropdown");
@@ -1477,6 +1507,7 @@ document.addEventListener("click", (event) => {
   }
 
   if (action === "logout") {
+    sound.stopAll();
     logout();
     return;
   }
@@ -1616,6 +1647,7 @@ window.addEventListener("keydown", (event) => {
     if (key === " " && !activeTurn.duelPlayers[0].answered) {
       event.preventDefault();
 
+      sound.play("click");
       submitDuelAnswer(0, duelSelections[0]);
 
       return;
@@ -1625,6 +1657,7 @@ window.addEventListener("keydown", (event) => {
     if (key === "enter" && !activeTurn.duelPlayers[1].answered) {
       event.preventDefault();
 
+      sound.play("click");
       submitDuelAnswer(1, duelSelections[1]);
 
       return;

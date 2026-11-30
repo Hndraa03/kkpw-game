@@ -1795,3 +1795,84 @@ body[data-route="play"] main {
     gap: 0.4rem;
   }
 }
+
+/* =========================================================
+   Solo play page — UI mengikuti duel-player-panel
+   ========================================================= */
+
+/* Section solo: 3 baris — game-top / progress / panel */
+.solo-play-page {
+  grid-template-rows: auto auto 1fr;
+}
+
+/* Panel solo: satu kartu terpusat, lebar max 680px */
+.solo-player-panel {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0.75rem;
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+
+/* Meta tag soal (kategori · kesulitan · poin) */
+.solo-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Opsi: 2 kolom di layar lebar agar tidak terlalu memanjang */
+.solo-player-panel .duel-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+}
+
+.solo-player-panel .duel-option {
+  min-height: clamp(52px, 7vh, 68px);
+  font-size: clamp(0.85rem, min(1.6vw, 2vh), 1rem);
+}
+
+/* Hint area — row bawah panel */
+.solo-hint-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+}
+
+.solo-hint-area .hint-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.solo-hint-area .hint-copy.is-open {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.solo-hint-area .button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Mobile: opsi kembali 1 kolom, hint area susun vertikal */
+@media (max-width: 680px) {
+  .solo-player-panel .duel-options {
+    grid-template-columns: 1fr;
+  }
+
+  .solo-hint-area {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
