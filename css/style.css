@@ -1,0 +1,1797 @@
+:root {
+  --ink: #202043;
+  --muted: #6b6987;
+  --paper: #fffdf7;
+  --lavender: #efeaff;
+  --purple: #6b45d8;
+  --purple-dark: #44229e;
+  --pink: #ff5da2;
+  --yellow: #ffc928;
+  --mint: #41cfa3;
+  --coral: #ff735d;
+  --line: #ded8f3;
+  --shadow: 0 12px 0 rgba(53, 33, 121, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-h: 73px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    600 16px/1.5 Nunito,
+    system-ui,
+    sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: -5rem;
+  left: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0 0 12px 12px;
+  color: white;
+  background: var(--purple-dark);
+}
+.skip-link:focus {
+  top: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid rgba(107, 69, 216, 0.12);
+  background: rgba(255, 253, 247, 0.92);
+  backdrop-filter: blur(14px);
+}
+.nav-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  min-height: 72px;
+  margin: auto;
+  gap: 1rem;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font:
+    800 clamp(1.4rem, 3vw, 1.75rem)/1 "Baloo 2",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-7deg);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nav-links a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+.menu-button {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+  background: white;
+}
+
+main {
+  min-height: calc(100dvh - 73px);
+}
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+  color: var(--purple-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "Baloo 2", sans-serif;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+h1 {
+  max-width: 12ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2.7rem, 7vw, 5.5rem);
+}
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.35rem;
+}
+.lead {
+  max-width: 52ch;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  min-height: 490px;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+.hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+}
+.hero-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 330px);
+  padding: 1.5rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: 10px 10px 0 var(--ink);
+  transform: rotate(3deg);
+}
+.hero-card small,
+.question-meta {
+  color: var(--muted);
+  font-weight: 800;
+}
+.hero-card strong {
+  display: block;
+  margin: 0.4rem 0 1rem;
+  font:
+    800 2rem/1 "Baloo 2",
+    sans-serif;
+}
+.hero-bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #eeeaf8;
+}
+.hero-bar > span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mint);
+}
+.shape {
+  position: absolute;
+  border-radius: 50%;
+}
+.shape-one {
+  width: 110px;
+  height: 110px;
+  top: 10%;
+  right: 3%;
+  background: var(--pink);
+}
+.shape-two {
+  width: 75px;
+  height: 75px;
+  bottom: 12%;
+  left: 4%;
+  background: var(--yellow);
+  transform: rotate(20deg);
+  border-radius: 20px;
+}
+.shape-three {
+  width: 50px;
+  height: 50px;
+  right: 14%;
+  bottom: 0;
+  background: var(--mint);
+}
+.cta-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.72rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-weight: 900;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    background var(--ease);
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: translateY(1px);
+}
+.button-primary {
+  color: white;
+  background: var(--purple);
+  box-shadow: 0 5px 0 var(--purple-dark);
+}
+.button-primary:hover {
+  background: var(--purple-dark);
+}
+.button-secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: white;
+}
+.button-ghost {
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+.section {
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.section-title p {
+  margin: 0;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+.feature-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.stat-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.card {
+  padding: 1.35rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: 0 5px 0 rgba(78, 53, 158, 0.08);
+}
+.feature-card:nth-child(1) {
+  border-top: 7px solid var(--purple);
+}
+.feature-card:nth-child(2) {
+  border-top: 7px solid var(--pink);
+}
+.feature-card:nth-child(3) {
+  border-top: 7px solid var(--mint);
+}
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.9rem;
+  border-radius: 13px;
+  font-weight: 900;
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+.card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+.stat-value {
+  display: block;
+  font:
+    800 clamp(1.8rem, 5vw, 2.6rem)/1 "Baloo 2",
+    sans-serif;
+}
+.stat-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.setup-shell,
+.results-shell {
+  width: min(680px, 100%);
+  margin: auto;
+}
+.setup-card,
+.results-card {
+  padding: clamp(1.3rem, 5vw, 2.5rem);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 1.4rem 0;
+}
+.mode-switch a {
+  padding: 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  text-align: center;
+  font-weight: 900;
+}
+.mode-switch a[aria-current="page"] {
+  border-color: var(--purple);
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+.field {
+  display: grid;
+  gap: 0.38rem;
+}
+.field label {
+  font-weight: 900;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fff;
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--purple);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(107, 69, 216, 0.18);
+}
+.form-error {
+  min-height: 1.5rem;
+  margin: 0.25rem 0 0;
+  color: #aa2547;
+  font-weight: 800;
+}
+.help-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.game-page {
+  width: min(860px, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 3rem) 0;
+}
+.game-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.progress-copy {
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+.timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  min-height: 48px;
+  padding: 0.25rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font:
+    800 1.25rem/1 "Baloo 2",
+    sans-serif;
+  background: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+.timer.is-urgent {
+  color: white;
+  background: var(--coral);
+  animation: pulse 0.7s ease-in-out infinite alternate;
+}
+.progress-track {
+  height: 10px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  border-radius: 100px;
+  background: #e7e1f8;
+}
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--purple);
+  transition: width var(--ease);
+}
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.score-chip {
+  padding: 0.72rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.score-chip.is-active {
+  border-color: var(--purple);
+  background: var(--lavender);
+}
+.score-chip strong,
+.score-chip span {
+  display: block;
+}
+.score-chip span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.question-card {
+  padding: clamp(1.3rem, 5vw, 2.4rem);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.tag {
+  display: inline-flex;
+  padding: 0.25rem 0.55rem;
+  border-radius: 100px;
+  color: var(--purple-dark);
+  background: var(--lavender);
+  font-size: 0.78rem;
+}
+.tag-points {
+  color: #6d4e00;
+  background: #fff0b8;
+}
+.question-card h1 {
+  max-width: 24ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+.options {
+  display: grid;
+  gap: 0.75rem;
+}
+.option {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-align: left;
+  background: white;
+  transition:
+    transform var(--ease),
+    border-color var(--ease),
+    background var(--ease);
+}
+.option:hover {
+  border-color: var(--purple);
+  transform: translateX(3px);
+}
+.option-letter {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--purple-dark);
+  background: var(--lavender);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+.hint-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+.hint-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.hint-copy.is-open {
+  color: var(--ink);
+  font-weight: 800;
+}
+.feedback {
+  text-align: center;
+}
+.feedback .cta-row {
+  justify-content: center;
+}
+.feedback-title {
+  max-width: none;
+  margin: 0 auto 1rem;
+  font-size: clamp(1.45rem, 5vw, 2.1rem);
+  line-height: 1.2;
+}
+.feedback > p:not(.eyebrow) {
+  max-width: 54ch;
+  margin-inline: auto;
+}
+.feedback-mark {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  color: white;
+  font:
+    800 2.5rem/1 "Baloo 2",
+    sans-serif;
+  background: var(--mint);
+}
+.feedback-mark.is-wrong {
+  background: var(--coral);
+}
+.feedback p {
+  color: var(--muted);
+}
+.feedback-answer {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 14px;
+  color: var(--ink) !important;
+  background: var(--lavender);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.2rem 0;
+}
+.tab {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  background: white;
+  font-weight: 900;
+}
+.tab[aria-selected="true"] {
+  border-color: var(--purple);
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+.ranking-list,
+.catalog-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.rank-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--purple-dark);
+  background: var(--lavender);
+  font-weight: 900;
+}
+.rank-name {
+  display: block;
+  font-weight: 900;
+}
+.rank-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.rank-score {
+  text-align: right;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+.catalog-item summary {
+  cursor: pointer;
+  list-style: none;
+}
+.catalog-item summary::-webkit-details-marker {
+  display: none;
+}
+.catalog-item summary::after {
+  float: right;
+  content: "+";
+  color: var(--purple);
+  font-size: 1.3rem;
+}
+.catalog-item[open] summary::after {
+  content: "−";
+}
+.catalog-item p {
+  margin: 0.9rem 0 0;
+}
+.empty-state {
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  text-align: center;
+}
+.result-number {
+  margin: 0.8rem 0;
+  font:
+    800 clamp(3rem, 10vw, 5rem)/1 "Baloo 2",
+    sans-serif;
+  color: var(--purple);
+}
+.result-number span {
+  font-size: 0.45em;
+  color: var(--muted);
+}
+.result-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin: 1.5rem 0;
+}
+.result-summary > div {
+  padding: 0.75rem;
+  border-radius: 13px;
+  background: var(--lavender);
+  text-align: center;
+}
+.result-summary strong,
+.result-summary span {
+  display: block;
+}
+.result-summary span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 680px) {
+  .nav-wrap {
+    min-height: 64px;
+  }
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-right {
+    position: relative;
+  }
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    width: max-content;
+    min-width: 160px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+    z-index: 30;
+  }
+  .nav-links.is-open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 0.75rem 0.8rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+  .hero-art {
+    grid-row: 1;
+    min-height: 270px;
+  }
+  .feature-grid,
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    display: block;
+  }
+  .hero-card {
+    width: min(83%, 300px);
+  }
+  .hint-area {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 440px) {
+  .page,
+  .game-page {
+    width: min(100% - 24px, 1120px);
+  }
+  .brand {
+    font-size: 1.3rem;
+  }
+  .brand-mark {
+    width: 33px;
+    height: 33px;
+  }
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+  .result-summary {
+    gap: 0.4rem;
+  }
+  .result-summary > div {
+    padding: 0.6rem 0.35rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================================================
+   Viewport-fit layouts: beranda, setup, dan layar permainan
+   ========================================================= */
+body[data-route="setup"] main,
+body[data-route="play"] main {
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Halaman Main / setup ---------- */
+.setup-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: clamp(0.8rem, 2.6vh, 2.4rem) 0;
+}
+.setup-page .eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: clamp(0.7rem, 1.4vh, 0.8rem);
+}
+.setup-page h1 {
+  max-width: none;
+  margin-bottom: clamp(0.3rem, 1vh, 0.6rem);
+  font-size: clamp(1.8rem, min(5.4vw, 5.2vh), 3.4rem);
+}
+.setup-page .lead {
+  margin-bottom: clamp(0.6rem, 1.8vh, 1rem);
+  font-size: clamp(0.95rem, min(1.7vw, 2.1vh), 1.1rem);
+  line-height: 1.45;
+}
+.setup-page .setup-card {
+  padding: clamp(1rem, 2.6vh, 2rem);
+}
+.setup-page .mode-switch {
+  gap: 0.5rem;
+  margin: clamp(0.65rem, 1.8vh, 1rem) 0;
+}
+.setup-page .mode-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0.5rem;
+}
+.setup-page .form-grid {
+  gap: clamp(0.5rem, 1.5vh, 0.85rem);
+}
+.setup-page .field {
+  gap: 0.25rem;
+}
+.setup-page .field input,
+.setup-page .field select {
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+}
+.setup-page .help-text {
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+  line-height: 1.3;
+}
+.setup-page .form-error {
+  min-height: 1.2rem;
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+}
+.setup-page .button {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+}
+
+/* Duel: dua nama berdampingan supaya tinggi form tidak bertambah. */
+.setup-page[data-mode="duel"] .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.setup-page[data-mode="duel"] .form-grid > .field:nth-child(3),
+.setup-page[data-mode="duel"] .form-grid > .form-error,
+.setup-page[data-mode="duel"] .form-grid > .button {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Layar permainan ---------- */
+.play-page {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(min-content, 1fr);
+  height: 100%;
+  padding: clamp(0.55rem, 1.8vh, 1.4rem) 0;
+}
+.play-page .game-top {
+  margin-bottom: clamp(0.35rem, 1vh, 0.7rem);
+}
+.play-page .progress-copy {
+  font-size: clamp(0.8rem, 1.7vh, 0.92rem);
+}
+.play-page .timer {
+  min-width: 62px;
+  min-height: 40px;
+  padding: 0.2rem 0.6rem;
+  font-size: clamp(1rem, 2.3vh, 1.25rem);
+}
+.play-page .progress-track {
+  height: 8px;
+  margin-bottom: clamp(0.4rem, 1.2vh, 0.85rem);
+}
+.play-page .scoreboard {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: clamp(0.4rem, 1.2vh, 0.85rem);
+}
+.play-page .score-chip {
+  min-width: 0;
+  padding: clamp(0.38rem, 1vh, 0.65rem) 0.7rem;
+}
+.play-page .score-chip strong {
+  font-size: clamp(0.88rem, 1.9vh, 1.05rem);
+}
+.play-page .score-chip .score-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.play-page .score-chip span {
+  font-size: clamp(0.7rem, 1.35vh, 0.8rem);
+}
+
+.play-page .question-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(0.75rem, 2.3vh, 1.65rem);
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+.play-page .question-meta {
+  gap: 0.4rem;
+  margin-bottom: clamp(0.4rem, 1.1vh, 0.75rem);
+}
+.play-page .tag {
+  padding: 0.2rem 0.5rem;
+  font-size: clamp(0.7rem, 1.35vh, 0.78rem);
+}
+.play-page .question-card h1 {
+  max-width: 32ch;
+  margin-bottom: clamp(0.45rem, 1.4vh, 1rem);
+  font-size: clamp(1.15rem, min(3.8vw, 4.1vh), 2.35rem);
+  line-height: 1.15;
+}
+.play-page .options {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: clamp(0.32rem, 1vh, 0.65rem);
+}
+.play-page .option {
+  flex: 1 1 auto;
+  min-height: clamp(44px, 6vh, 56px);
+  padding: clamp(0.35rem, 1.1vh, 0.6rem) 0.8rem;
+  font-size: clamp(0.85rem, min(1.8vw, 1.9vh), 1rem);
+  line-height: 1.25;
+}
+.play-page .option-letter {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+.play-page .hint-area {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(0.4rem, 1.1vh, 0.75rem);
+  padding-top: clamp(0.4rem, 1.1vh, 0.75rem);
+  gap: 0.5rem;
+}
+.play-page .hint-copy {
+  font-size: clamp(0.75rem, 1.45vh, 0.88rem);
+  line-height: 1.3;
+}
+.play-page .hint-area .button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  font-size: clamp(0.75rem, 1.4vh, 0.85rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  :root {
+    --header-h: 65px;
+  }
+
+  .setup-page {
+    justify-content: center;
+    padding: 0.65rem 0 1rem;
+  }
+  .setup-page h1 {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+  .setup-page .lead {
+    font-size: 0.92rem;
+    margin-bottom: 0.55rem;
+  }
+  .setup-page .setup-card {
+    padding: 0.9rem;
+  }
+
+  .play-page {
+    padding: 0.5rem 0 0.75rem;
+  }
+  .play-page .game-top {
+    margin-bottom: 0.3rem;
+  }
+  .play-page .progress-track {
+    margin-bottom: 0.4rem;
+  }
+  .play-page .scoreboard {
+    margin-bottom: 0.4rem;
+  }
+  .play-page .question-card {
+    padding: 0.75rem 0.8rem;
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .play-page .question-card h1 {
+    font-size: clamp(1.1rem, 5vw, 1.55rem);
+    margin-bottom: 0.45rem;
+  }
+  .play-page .option {
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+  }
+  .play-page .option-letter {
+    width: 26px;
+    height: 26px;
+  }
+  .play-page .hint-area {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-height: 700px) {
+  .setup-page {
+    padding: 0.5rem 0 0.75rem;
+  }
+  .setup-page .setup-card {
+    padding: 0.8rem;
+  }
+  .setup-page .mode-switch {
+    margin: 0.5rem 0;
+  }
+
+  .play-page .timer {
+    min-height: 36px;
+  }
+  .play-page .question-card {
+    padding: 0.6rem 0.7rem;
+  }
+  .play-page .question-card h1 {
+    margin-bottom: 0.35rem;
+  }
+}
+
+/* Di HP sangat pendek (mis. 320x568), form setup dipadatkan. */
+@media (max-width: 680px) and (max-height: 600px) {
+  .setup-page .setup-card {
+    padding: 0.7rem;
+  }
+  .setup-page .form-grid {
+    gap: 0.4rem;
+  }
+  .setup-page .mode-switch {
+    margin: 0.4rem 0;
+  }
+  .setup-page .field label {
+    font-size: 0.9rem;
+  }
+}
+
+/* Kartu efek chaos: buff dan debuff acak setiap giliran */
+.chaos-effect {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 2px dashed currentColor;
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+.chaos-effect strong {
+  font-weight: 800;
+}
+.chaos-effect span {
+  opacity: 0.88;
+}
+.chaos-effect.is-buff {
+  color: #176b45;
+  background: #e7f8ed;
+  border-color: #70c995;
+}
+.chaos-effect.is-debuff {
+  color: #9b342c;
+  background: #fff0ed;
+  border-color: #e99a8e;
+}
+.duel-option.is-selected {
+  border: 2px solid var(--primary, #6366f1);
+  background: rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+.duel-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* Duel split-screen: dua pemain menjawab soal masing-masing secara bersamaan. */
+.duel-split-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.duel-player-panel {
+  min-width: 0;
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.duel-player-panel.player-two {
+  box-shadow: 6px 6px 0 var(--lavender);
+}
+.duel-player-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.duel-player-head h2 {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+.duel-player-head > strong {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.duel-player-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+.duel-effect {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+}
+.duel-effect.is-buff {
+  color: #14532d;
+  background: #dcfce7;
+}
+.duel-effect.is-debuff {
+  color: #991b1b;
+  background: #fee2e2;
+}
+.duel-question {
+  margin: 0.2rem 0;
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-weight: 850;
+  line-height: 1.25;
+}
+.duel-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+.duel-option {
+  min-height: 48px;
+  padding: 0.5rem 0.65rem;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+}
+.duel-option:focus-visible {
+  outline: 4px solid var(--purple);
+  outline-offset: 2px;
+  border-color: var(--purple);
+  background: var(--lavender);
+}
+.duel-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.duel-controls {
+  margin: auto 0 0;
+  padding-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-align: center;
+}
+.duel-player-panel.has-answered {
+  border-color: #16a34a;
+}
+/* =========================================================
+   Feedback Mode Duel (2 Kolom + Tema Chaos Quiz)
+   ========================================================= */
+.results-shell:has(.duel-feedback-card) {
+  width: min(880px, 100%);
+}
+
+.duel-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.duel-result-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--line);
+}
+
+.duel-result-card.is-correct {
+  border-color: #176b45;
+  background: #f4fcf7;
+  box-shadow: 5px 5px 0 #9eddb9;
+}
+
+.duel-result-card.is-wrong {
+  border-color: #aa2547;
+  background: #fff8f6;
+  box-shadow: 5px 5px 0 #f3b8ad;
+}
+
+/* Header Kartu */
+.duel-result-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.duel-player-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.player-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: var(--lavender);
+  box-shadow: 2px 2px 0 rgba(32, 32, 67, 0.16);
+}
+
+.player-avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.player-avatar.is-player-two {
+  color: #7a5000;
+  background: #fff0b8;
+}
+
+.duel-player-tag {
+  display: block;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.duel-player-name {
+  margin: 0.1rem 0 0;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Badge Status Benar / Salah */
+.duel-status-badge {
+  flex-shrink: 0;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.duel-status-badge.is-correct {
+  color: #176b45;
+  background: #dcfce7;
+  border: 1.5px solid #86efac;
+}
+
+.duel-status-badge.is-wrong {
+  color: #aa2547;
+  background: #fee2e2;
+  border: 1.5px solid #fca5a5;
+}
+
+/* Kotak Perbandingan Jawaban */
+.duel-answer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(32, 32, 67, 0.08);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.duel-answer-item .answer-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.duel-answer-item .answer-value {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.duel-result-card.is-wrong .user-answer {
+  color: #aa2547;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+.duel-answer-item.is-solution {
+  padding-top: 0.6rem;
+  border-top: 1.5px dashed var(--line);
+}
+
+.duel-answer-item .correct-answer {
+  color: #176b45;
+  font-weight: 900;
+}
+
+/* Footer Kartu: Poin & Total Skor */
+.duel-result-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1.5px solid rgba(32, 32, 67, 0.08);
+  font-size: 0.88rem;
+}
+
+.points-earned {
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.points-earned.has-points {
+  color: #176b45;
+}
+
+.total-score {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.total-score strong {
+  color: var(--ink);
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.1rem;
+}
+
+.duel-result-note {
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1.5px dashed #f3b8ad;
+  color: #aa2547;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+  .duel-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .duel-split-screen {
+    grid-template-columns: 1fr;
+  }
+  .duel-player-panel {
+    padding: 0.8rem;
+  }
+  .duel-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .duel-option {
+    grid-template-columns: 28px 1fr;
+    min-height: 58px;
+  }
+}
+
+/* Efek visual debuff teks (solo & duel) */
+.text-debuff-emoji {
+  display: inline-block;
+  font-size: 1.35em;
+  letter-spacing: 0.08em;
+}
+.text-debuff-typewriter {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+  white-space: normal;
+  animation: chaos-typewriter 3.8s steps(28, end) both;
+}
+.text-debuff-jump {
+  display: inline-block;
+  animation: chaos-jump 0.42s ease-in-out infinite alternate;
+}
+.question-debuff-text[dir="rtl"],
+.option-debuff-text[dir="rtl"] {
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: plaintext;
+  font-size: 1.12em;
+}
+.option-debuff-text {
+  min-width: 0;
+}
+@keyframes chaos-typewriter {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes chaos-jump {
+  from {
+    transform: translateY(-2px) rotate(-0.4deg);
+  }
+  to {
+    transform: translateY(3px) rotate(0.4deg);
+  }
+}
+
+/* =========================================================
+   Debuff visual kartu (solo & duel)
+   ========================================================= */
+.debuff-blackout {
+  position: relative;
+}
+.debuff-blackout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  background: #080812;
+  pointer-events: none;
+  animation: chaos-blackout 3.5s linear both;
+}
+.debuff-flip {
+  transform-origin: center;
+  animation: chaos-flip 0.65s ease-in-out both;
+}
+.debuff-earthquake {
+  transform-origin: center;
+  will-change: transform;
+  animation: chaos-earthquake 0.16s linear infinite;
+}
+.debuff-blur {
+  will-change: filter;
+  animation: chaos-blur 4s ease-out both;
+}
+.debuff-disco {
+  animation: chaos-disco 0.9s ease-in-out infinite;
+}
+@keyframes chaos-blackout {
+  0%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chaos-flip {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes chaos-earthquake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, 2px) rotate(-0.5deg);
+  }
+  40% {
+    transform: translate(3px, -2px) rotate(0.5deg);
+  }
+  60% {
+    transform: translate(-2px, -2px) rotate(-0.4deg);
+  }
+  80% {
+    transform: translate(2px, 2px) rotate(0.4deg);
+  }
+}
+@keyframes chaos-blur {
+  0%,
+  30% {
+    filter: blur(7px);
+  }
+  100% {
+    filter: blur(0);
+  }
+}
+@keyframes chaos-disco {
+  0% {
+    background-color: #fffdf7;
+  }
+  25% {
+    background-color: #ffe1f0;
+  }
+  50% {
+    background-color: #e7e1ff;
+  }
+  75% {
+    background-color: #fff3c4;
+  }
+  100% {
+    background-color: #fffdf7;
+  }
+}
+
+/* =========================================================
+   User menu (avatar icon + dropdown logout)
+   ========================================================= */
+.user-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.user-avatar-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid var(--line);
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: var(--lavender);
+  transition:
+    border-color var(--ease),
+    background var(--ease),
+    transform var(--ease);
+}
+
+.user-avatar-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.user-avatar-btn:hover {
+  border-color: var(--purple);
+  background: #e0d6ff;
+  transform: scale(1.07);
+}
+
+.user-avatar-btn[aria-expanded="true"] {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 0 0 3px rgba(107, 69, 216, 0.22);
+}
+
+/* Dropdown panel */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 190px;
+  padding: 0.55rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: 0 10px 32px rgba(53, 33, 121, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  z-index: 30;
+}
+
+.user-dropdown.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* User info row */
+.user-dropdown-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0.5rem 0.6rem 0.55rem;
+}
+
+.user-dropdown-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.user-dropdown-name {
+  color: var(--ink);
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+/* Divider */
+.user-dropdown-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 0.35rem 0;
+}
+
+/* Logout button */
+.user-dropdown-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.52rem 0.6rem;
+  border: none;
+  border-radius: 10px;
+  color: #aa2547;
+  background: transparent;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-align: left;
+  transition:
+    background var(--ease),
+    color var(--ease);
+}
+
+.user-dropdown-logout svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.user-dropdown-logout:hover {
+  background: #fff0f4;
+  color: #8c1836;
+}
+
+@media (max-width: 680px) {
+  .nav-right {
+    gap: 0.4rem;
+  }
+}
