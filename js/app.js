@@ -82,29 +82,109 @@ function applyTextDebuff(value, mode) {
 
   const maps = {
     german: {
-      Siapa: "Wer", siapa: "wer", Apa: "Was", apa: "was",
-      Kapan: "Wann", kapan: "wann", Dimana: "Wo", dimana: "wo",
-      ibukota: "Hauptstadt", Ibukota: "Hauptstadt", planet: "Planet",
-      adalah: "ist", yang: "welche", dari: "aus", dan: "und",
+      Siapa: "Wer",
+      siapa: "wer",
+      Apa: "Was",
+      apa: "was",
+      Kapan: "Wann",
+      kapan: "wann",
+      Dimana: "Wo",
+      dimana: "wo",
+      ibukota: "Hauptstadt",
+      Ibukota: "Hauptstadt",
+      planet: "Planet",
+      adalah: "ist",
+      yang: "welche",
+      dari: "aus",
+      dan: "und",
     },
     alay: {
-      a: "4", i: "1", e: "3", o: "0", s: "5",
-      A: "4", I: "1", E: "3", O: "0", S: "5",
+      a: "4",
+      i: "1",
+      e: "3",
+      o: "0",
+      s: "5",
+      A: "4",
+      I: "1",
+      E: "3",
+      O: "0",
+      S: "5",
     },
     alien: {
-      a: "∆", b: "ß", c: "¢", d: "Ð", e: "Ξ", f: "Ғ", g: "Ǥ", h: "Ħ",
-      i: "¡", j: "Ј", k: "Ҡ", l: "Ł", m: "Μ", n: "И", o: "Ø", p: "Þ",
-      q: "Ҩ", r: "Я", s: "§", t: "Ŧ", u: "Ц", v: "Ѵ", w: "Ш", x: "Ж",
-      y: "Ұ", z: "Ƶ",
+      a: "∆",
+      b: "ß",
+      c: "¢",
+      d: "Ð",
+      e: "Ξ",
+      f: "Ғ",
+      g: "Ǥ",
+      h: "Ħ",
+      i: "¡",
+      j: "Ј",
+      k: "Ҡ",
+      l: "Ł",
+      m: "Μ",
+      n: "И",
+      o: "Ø",
+      p: "Þ",
+      q: "Ҩ",
+      r: "Я",
+      s: "§",
+      t: "Ŧ",
+      u: "Ц",
+      v: "Ѵ",
+      w: "Ш",
+      x: "Ж",
+      y: "Ұ",
+      z: "Ƶ",
     },
     japanese: {
-      a: "ア", i: "イ", u: "ウ", e: "エ", o: "オ", ka: "カ", ki: "キ",
-      ku: "ク", ke: "ケ", ko: "コ", sa: "サ", shi: "シ", su: "ス", se: "セ",
-      so: "ソ", ta: "タ", chi: "チ", tsu: "ツ", te: "テ", to: "ト", na: "ナ",
-      ni: "ニ", nu: "ヌ", ne: "ネ", no: "ノ", ha: "ハ", hi: "ヒ", fu: "フ",
-      he: "ヘ", ho: "ホ", ma: "マ", mi: "ミ", mu: "ム", me: "メ", mo: "モ",
-      ya: "ヤ", yu: "ユ", yo: "ヨ", ra: "ラ", ri: "リ", ru: "ル", re: "レ",
-      ro: "ロ", wa: "ワ", wo: "ヲ", n: "ン",
+      a: "ア",
+      i: "イ",
+      u: "ウ",
+      e: "エ",
+      o: "オ",
+      ka: "カ",
+      ki: "キ",
+      ku: "ク",
+      ke: "ケ",
+      ko: "コ",
+      sa: "サ",
+      shi: "シ",
+      su: "ス",
+      se: "セ",
+      so: "ソ",
+      ta: "タ",
+      chi: "チ",
+      tsu: "ツ",
+      te: "テ",
+      to: "ト",
+      na: "ナ",
+      ni: "ニ",
+      nu: "ヌ",
+      ne: "ネ",
+      no: "ノ",
+      ha: "ハ",
+      hi: "ヒ",
+      fu: "フ",
+      he: "ヘ",
+      ho: "ホ",
+      ma: "マ",
+      mi: "ミ",
+      mu: "ム",
+      me: "メ",
+      mo: "モ",
+      ya: "ヤ",
+      yu: "ユ",
+      yo: "ヨ",
+      ra: "ラ",
+      ri: "リ",
+      ru: "ル",
+      re: "レ",
+      ro: "ロ",
+      wa: "ワ",
+      wo: "ヲ",
+      n: "ン",
     },
   };
 
@@ -179,10 +259,32 @@ function applyTextDebuff(value, mode) {
   }
   if (mode === "arabic") {
     const latin = {
-      a: "ا", b: "ب", c: "ك", d: "د", e: "ي", f: "ف", g: "ج", h: "ه",
-      i: "ي", j: "ج", k: "ك", l: "ل", m: "م", n: "ن", o: "و", p: "ب",
-      q: "ق", r: "ر", s: "س", t: "ت", u: "و", v: "ف", w: "و", x: "كس",
-      y: "ي", z: "ز",
+      a: "ا",
+      b: "ب",
+      c: "ك",
+      d: "د",
+      e: "ي",
+      f: "ف",
+      g: "ج",
+      h: "ه",
+      i: "ي",
+      j: "ج",
+      k: "ك",
+      l: "ل",
+      m: "م",
+      n: "ن",
+      o: "و",
+      p: "ب",
+      q: "ق",
+      r: "ر",
+      s: "س",
+      t: "ت",
+      u: "و",
+      v: "ف",
+      w: "و",
+      x: "كس",
+      y: "ي",
+      z: "ز",
     };
     return {
       text: [...text.toLowerCase()].map((char) => latin[char] || char).join(""),
@@ -214,7 +316,8 @@ function visualDebuffClass(effect) {
 function renderHeader() {
   const current = route();
   const username = getUser() ?? "Pengguna";
-  const currentFor = (target) => (current === target ? ' aria-current="page"' : "");
+  const currentFor = (target) =>
+    current === target ? ' aria-current="page"' : "";
 
   header.innerHTML = `
     <nav class="nav-wrap" aria-label="Navigasi utama">
@@ -516,8 +619,10 @@ function renderPlay() {
   if (turn.mode === "duel") {
     const cards = turn.duelPlayers
       .map((player, playerIndex) => {
-        const effectClass = player.effect.type === "buff" ? "is-buff" : "is-debuff";
-        const effectLabel = player.effect.type === "buff" ? "⚡ BUFF" : "☠️ DEBUFF";
+        const effectClass =
+          player.effect.type === "buff" ? "is-buff" : "is-debuff";
+        const effectLabel =
+          player.effect.type === "buff" ? "⚡ BUFF" : "☠️ DEBUFF";
         const controls =
           playerIndex === 0
             ? "W / S untuk memilih · SPACE untuk menjawab"
@@ -590,7 +695,9 @@ function renderPlay() {
   const current = turn.questionNumber;
   const total = turn.totalQuestions;
   const progress = (current / total) * 100;
-  const difficulty = ["", "Mudah", "Mudah", "Sedang", "Sulit", "Sulit"][turn.question.difficulty];
+  const difficulty = ["", "Mudah", "Mudah", "Sedang", "Sulit", "Sulit"][
+    turn.question.difficulty
+  ];
 
   const hintText =
     turn.hintUsed || turn.autoHint
@@ -668,9 +775,14 @@ function renderFeedback() {
   if (feedback.roundResults) {
     const cards = feedback.roundResults
       .map((result, index) => {
-        const isTimeout = result.status === "timeout" || result.selectedAnswer == null;
+        const isTimeout =
+          result.status === "timeout" || result.selectedAnswer == null;
         const statusClass = result.isCorrect ? "is-correct" : "is-wrong";
-        const statusBadge = isTimeout ? "⏱ Waktu Habis" : result.isCorrect ? "✓ Benar" : "✕ Salah";
+        const statusBadge = isTimeout
+          ? "⏱ Waktu Habis"
+          : result.isCorrect
+            ? "✓ Benar"
+            : "✕ Salah";
         const penaltyNote = result.scoreReset
           ? "Masuk jurang! Skor kembali 0."
           : result.scorePenalty
@@ -700,12 +812,16 @@ function renderFeedback() {
                 <span class="answer-label">Jawabanmu</span>
                 <p class="answer-value user-answer">${isTimeout ? "Tidak menjawab" : escapeHtml(result.selectedAnswer ?? "")}</p>
               </div>
-              ${!result.isCorrect ? `
+              ${
+                !result.isCorrect
+                  ? `
                 <div class="duel-answer-item is-solution">
                   <span class="answer-label">Jawaban Benar</span>
                   <p class="answer-value correct-answer">${escapeHtml(result.correctAnswer)}</p>
                 </div>
-              ` : ""}
+              `
+                  : ""
+              }
             </div>
 
             <div class="duel-result-footer">
@@ -784,7 +900,9 @@ function renderResults() {
 
   let content;
   if (result.mode === "solo") {
-    const accuracy = Math.round((result.correctCount / result.totalQuestions) * 100);
+    const accuracy = Math.round(
+      (result.correctCount / result.totalQuestions) * 100,
+    );
     content = `
       <p class="eyebrow">Permainan selesai</p>
       <h1>Kerja bagus, ${escapeHtml(result.playerName)}!</h1>
@@ -839,8 +957,14 @@ function renderLeaderboard() {
             leaderboardTab === "solo"
               ? `${entry.correctCount}/${entry.totalQuestions} benar`
               : `${escapeHtml(entry.player1Name)} vs ${escapeHtml(entry.player2Name)}`;
-          const name = leaderboardTab === "solo" ? entry.playerName : entry.winner || "Seri";
-          const score = leaderboardTab === "solo" ? `${entry.score} poin` : `${entry.player1Score}–${entry.player2Score}`;
+          const name =
+            leaderboardTab === "solo"
+              ? entry.playerName
+              : entry.winner || "Seri";
+          const score =
+            leaderboardTab === "solo"
+              ? `${entry.score} poin`
+              : `${entry.player1Score}–${entry.player2Score}`;
 
           return `
             <li class="rank-row">
@@ -1063,7 +1187,8 @@ document.addEventListener("submit", (event) => {
     feedback = null;
     location.hash = "#play";
   } catch (caught) {
-    error.textContent = caught.message || "Permainan belum dapat dimulai. Coba kategori lain.";
+    error.textContent =
+      caught.message || "Permainan belum dapat dimulai. Coba kategori lain.";
   }
 });
 
