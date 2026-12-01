@@ -126,6 +126,32 @@
                 </div>
               </div>
 
+              <!-- Level -->
+              <div class="field">
+                <label>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                  </span>
+                  Pilih Level
+                </label>
+                <div class="level-selector" id="level-selector" role="radiogroup" aria-label="Pilih level kesulitan">
+                  <button type="button" class="level-btn" data-level="easy" aria-pressed="true">
+                    <span class="level-dot level-dot--mint"></span>Mudah
+                  </button>
+                  <button type="button" class="level-btn" data-level="medium" aria-pressed="false">
+                    <span class="level-dot level-dot--yellow"></span>Sedang
+                  </button>
+                  <button type="button" class="level-btn" data-level="hard" aria-pressed="false">
+                    <span class="level-dot level-dot--coral"></span>Sulit
+                  </button>
+                  <button type="button" class="level-btn" data-level="random" aria-pressed="false">
+                    <span class="level-dot level-dot--purple"></span>Acak
+                  </button>
+                </div>
+              </div>
+
               <!-- Error -->
               <p
                 class="login-error"
@@ -160,6 +186,7 @@
 
     <script type="module">
       import { login, redirectIfLoggedIn } from "../js/auth.js";
+      import { levelStorage } from "../js/storage.js";
 
       redirectIfLoggedIn();
 
@@ -203,6 +230,28 @@
       });
 
       form.addEventListener("input", clearError);
+
+      // ── Level selector ──
+      const levelBtns = document.querySelectorAll(".level-btn");
+      let selectedLevel = levelStorage.get();
+
+      function syncLevelButtons(level) {
+        levelBtns.forEach((btn) => {
+          const active = btn.dataset.level === level;
+          btn.setAttribute("aria-pressed", active);
+          btn.classList.toggle("is-active", active);
+        });
+      }
+
+      syncLevelButtons(selectedLevel);
+
+      levelBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedLevel = btn.dataset.level;
+          levelStorage.set(selectedLevel);
+          syncLevelButtons(selectedLevel);
+        });
+      });
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();

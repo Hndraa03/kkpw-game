@@ -1,6 +1,6 @@
 import { QuizChaosGame, startTurnTimer } from "./game.js";
 import { questions } from "./data/questions.js";
-import { storage } from "./storage.js";
+import { storage, levelStorage } from "./storage.js";
 import { getUser, logout } from "./auth.js";
 import { sound } from "./sound.js";
 
@@ -305,6 +305,9 @@ function visualDebuffClass(effect) {
 function renderHeader() {
   const current = route();
   const username = getUser() ?? "Pengguna";
+  const level = levelStorage.get();
+  const levelLabel = levelStorage.label(level);
+  const levelColor = levelStorage.color(level);
 
   const currentFor = (target) =>
     current === target ? ' aria-current="page"' : "";
@@ -354,6 +357,20 @@ function renderHeader() {
               <strong class="user-dropdown-name">${escapeHtml(username)}</strong>
             </div>
             <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-level">
+              <span class="user-dropdown-label">Level saat ini</span>
+              <div class="user-level-row">
+                <span class="level-badge level-badge--${levelColor}">${levelLabel}</span>
+                <button
+                  class="user-level-change-btn"
+                  type="button"
+                  data-action="open-level-modal"
+                  role="menuitem"
+                  aria-label="Ubah level kesulitan"
+                >Ubah</button>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
             <button
               class="user-dropdown-logout"
               type="button"
@@ -371,6 +388,81 @@ function renderHeader() {
         </div>
       </div>
     </nav>`;
+}
+
+// ===============================
+// LEVEL MODAL
+// ===============================
+
+function renderLevelModal() {
+  // Hapus modal lama jika ada
+  document.getElementById("level-modal")?.remove();
+
+  const level = levelStorage.get();
+
+  const levels = [
+    { key: "easy",   label: "Mudah",  color: "mint",   desc: "Soal dasar, santai." },
+    { key: "medium", label: "Sedang", color: "yellow", desc: "Butuh pikiran ekstra." },
+    { key: "hard",   label: "Sulit",  color: "coral",  desc: "Tantangan maksimal." },
+    { key: "random", label: "Acak",   color: "purple", desc: "Level berubah tiap soal." },
+  ];
+
+  const options = levels
+    .map(
+      (l) => `
+        <button
+          type="button"
+          class="level-modal-btn ${level === l.key ? "is-active" : ""}"
+          data-action="set-level"
+          data-level="${l.key}"
+          aria-pressed="${level === l.key}"
+        >
+          <span class="level-modal-dot level-modal-dot--${l.color}"></span>
+          <span class="level-modal-info">
+            <strong>${l.label}</strong>
+            <small>${l.desc}</small>
+          </span>
+          <span class="level-modal-check" aria-hidden="true">✓</span>
+        </button>`,
+    )
+    .join("");
+
+  const overlay = document.createElement("div");
+  overlay.id = "level-modal";
+  overlay.className = "level-modal-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Ubah level kesulitan");
+  overlay.innerHTML = `
+    <div class="level-modal-box">
+      <div class="level-modal-head">
+        <h2>Pilih Level</h2>
+        <button type="button" class="level-modal-close" data-action="close-level-modal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="level-modal-sub">Level berlaku untuk permainan berikutnya.</p>
+      <div class="level-modal-options">
+        ${options}
+      </div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+
+  // Tutup jika klik di luar box
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeLevelModal();
+  });
+
+  // Fokus ke tombol aktif
+  const activeBtn = overlay.querySelector(".level-modal-btn.is-active");
+  activeBtn?.focus();
+}
+
+function closeLevelModal() {
+  document.getElementById("level-modal")?.remove();
+  // Re-render header agar badge level langsung terupdate
+  renderHeader();
+  // Pulihkan fokus ke tombol user avatar
+  document.getElementById("user-avatar-btn")?.focus();
 }
 
 // ===============================
@@ -1506,6 +1598,38 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  if (action === "open-level-modal") {
+    // Tutup dropdown user
+    const dropdown = document.getElementById("user-dropdown");
+    const btn = document.getElementById("user-avatar-btn");
+    if (dropdown) {
+      dropdown.classList.remove("is-open");
+      dropdown.setAttribute("aria-hidden", "true");
+    }
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    renderLevelModal();
+    return;
+  }
+
+  if (action === "close-level-modal") {
+    closeLevelModal();
+    return;
+  }
+
+  if (action === "set-level") {
+    levelStorage.set(control.dataset.level);
+    // Update tampilan tombol aktif di dalam modal tanpa menutup
+    const allBtns = document.querySelectorAll(".level-modal-btn");
+    allBtns.forEach((b) => {
+      const active = b.dataset.level === control.dataset.level;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active);
+    });
+    // Tutup modal & update header badge
+    closeLevelModal();
+    return;
+  }
+
   if (action === "logout") {
     sound.stopAll();
     logout();
@@ -1667,6 +1791,10 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuOpen) {
     menuOpen = false;
     renderHeader();
+  }
+
+  if (event.key === "Escape" && document.getElementById("level-modal")) {
+    closeLevelModal();
   }
 });
 

@@ -83,4 +83,37 @@ export const storage = {
     localStorage.removeItem(STORAGE_KEY);
   },
 };
+
+// ── Level preference (terpisah dari data game) ──
+const LEVEL_KEY = "quizChaosLevel";
+
+export const levelStorage = {
+  get() {
+    return localStorage.getItem(LEVEL_KEY) || "easy";
+  },
+  set(level) {
+    const valid = ["easy", "medium", "hard", "random"];
+    if (valid.includes(level)) {
+      localStorage.setItem(LEVEL_KEY, level);
+    }
+  },
+  label(level) {
+    const labels = {
+      easy: "Mudah",
+      medium: "Sedang",
+      hard: "Sulit",
+      random: "Acak",
+    };
+    return labels[level] ?? level;
+  },
+  color(level) {
+    const colors = {
+      easy: "mint",
+      medium: "yellow",
+      hard: "coral",
+      random: "purple",
+    };
+    return colors[level] ?? "purple";
+  },
+};
 // localStorage.clear();
